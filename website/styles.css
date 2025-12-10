@@ -1,0 +1,115 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f8fa;
+    margin: 0;
+    color: #222;
+}
+header {
+    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    color: #fff;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+header h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+nav {
+    margin-top: 0.5rem;
+}
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 1rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+nav a:hover {
+    color: #ffd700;
+}
+.hero {
+    text-align: center;
+    padding: 3rem 1rem 2rem 1rem;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.hero h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+.cta {
+    display: inline-block;
+    background: #2575fc;
+    color: #fff;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    margin: 0 0.5rem;
+    box-shadow: 0 2px 8px rgba(37,117,252,0.12);
+    transition: background 0.2s;
+}
+.cta.secondary {
+    background: #6a11cb;
+}
+.cta:hover {
+    background: #ffd700;
+    color: #222;
+}
+.trending {
+    padding: 2rem 1rem;
+    background: #f0f4ff;
+}
+.trending h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+.avatar-list {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.avatar-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    padding: 1rem;
+    text-align: center;
+    width: 180px;
+    position: relative;
+}
+.avatar-card img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    filter: grayscale(20%) contrast(1.1);
+}
+.badge.verified {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #2575fc;
+    color: #fff;
+    padding: 0.2rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(37,117,252,0.15);
+}
+footer {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: 2rem;
+    font-size: 1rem;
+}

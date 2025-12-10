@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Avatar Showcase - AI Avatar Portal</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+<header>
+    <h1>Avatar Showcase</h1>
+    <nav>
+            
+            <a href="{% url 'showcase' %}">Avatar Showcase</a>
+            <a href="{% url 'requests' %}">Requests Marketplace</a>
+            <a href="{% url 'community' %}">Community</a>
+            <a href="{% url 'ai_tools' %}">AI Tools</a>
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+            
+            
+    </nav>
+</header>
+<main class="showcase">
+    <section class="avatar-preview">
+        <h2>Featured Avatars</h2>
+        <div class="avatar-list">
+            <div class="avatar-card">
+                <img src="{% static 'assets/pushpa.png' %}" alt="Pushpa Style Avatar">
+                <span class="badge verified">Verified</span>
+                <p>Pushpa Swag Avatar</p>
+                <button class="cta">Preview & License</button>
+            </div>
+            <div class="avatar-card">
+                <img src="{% static 'assets/rrr.png' %}" alt="RRR Style Avatar">
+                <p>RRR Warrior Avatar</p>
+                <button class="cta">Preview & License</button>
+            </div>
+            <div class="avatar-card">
+                <img src="{% static 'assets/corporate.png' %}" alt="Corporate Avatar">
+                <p>Corporate AI Persona</p>
+                <button class="cta">Preview & License</button>
+            </div>
+            <div class="avatar-card">
+                <img src="{{ avatar.image.url }}" alt="{{ avatar.name }}">
+                <span class="badge">{{ avatar.license_type }}</span>
+                <p><strong>{{ avatar.name }}</strong></p>
+                <p>{{ avatar.description }}</p>
+                <p>Type: {{ avatar.category }}</p>
+                <p>Price: ₹{{ avatar.price }}</p>
+            </div>
+        </div>
+    </section>
+    <section class="license-options">
+        <h2>Smart Licensing</h2>
+        <form>
+            <label><input type="checkbox"> YouTube Video Usage</label>
+            <label><input type="checkbox"> App Usage</label>
+            <label><input type="checkbox"> Commercial Ads</label>
+            <label><input type="checkbox"> Social Media Posts</label>
+            <label><input type="checkbox"> Unlimited Usage Pack</label>
+            <button class="cta" type="submit">Calculate Royalty</button>
+        </form>
+    </section>
+</main>
+<footer>
+    <p>&copy; 2025 AI Avatar Royalty Portal. All rights reserved.</p>
+</footer>
+<script src="{% static 'scripts.js' %}"></script>
+</body>
+</html>

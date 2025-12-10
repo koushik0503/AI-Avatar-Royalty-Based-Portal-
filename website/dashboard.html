@@ -1,0 +1,381 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Creator Dashboard - AI Avatar Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #f7f8fa 60%, #e3eaff 100%);
+            margin: 0;
+            color: #222;
+        }
+        header {
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            color: #fff;
+            padding: 1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        nav {
+            margin-top: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #ffd700;
+        }
+        main.dashboard {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(37,117,252,0.10);
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .upload-section, .stats-section, .creations-section {
+            flex: 1 1 350px;
+            min-width: 300px;
+        }
+        .upload-section h2, .stats-section h2, .creations-section h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2575fc;
+        }
+        .upload-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: #f7f8fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(37,117,252,0.06);
+        }
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+        }
+        .upload-form label {
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            color: #2575fc;
+        }
+        .upload-form input[type="text"], .upload-form select {
+            padding: 0.6rem;
+            border-radius: 8px;
+            border: 1px solid #b3c6ff;
+            font-size: 1rem;
+            background: #f7f8fa;
+            transition: border 0.2s;
+        }
+        .upload-form input[type="text"]:focus, .upload-form select:focus {
+            border: 1.5px solid #2575fc;
+            outline: none;
+        }
+        .upload-form input[type="file"] {
+            background: #fff;
+            border: 1.5px solid #b3c6ff;
+            border-radius: 30px;
+            padding: 0.7rem 1rem;
+            font-size: 1rem;
+            color: #2575fc;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(37,117,252,0.10);
+            transition: border 0.2s, background 0.2s;
+        }
+        .upload-form input[type="file"]::-webkit-file-upload-button {
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 0.7rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(37,117,252,0.12);
+            transition: background 0.2s;
+        }
+        .upload-form input[type="file"]:hover::-webkit-file-upload-button {
+            background: #6a11cb;
+        }
+        .upload-form input[type="file"]:focus {
+            border: 1.5px solid #2575fc;
+            outline: none;
+        }
+        .upload-form button {
+            margin-top: 0.5rem;
+            background: #2575fc;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 0.7rem 0;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(37,117,252,0.12);
+            transition: background 0.2s;
+        }
+        .upload-form button:hover {
+            background: #6a11cb;
+        }
+        .stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        .stats div {
+            background: #e3eaff;
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 8px rgba(37,117,252,0.08);
+        }
+        .creations-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        .avatar-card {
+            background: #f7f8fa;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(37,117,252,0.08);
+            padding: 1rem;
+            width: 180px;
+            text-align: center;
+        }
+        .avatar-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        .avatar-card .badge {
+            display: inline-block;
+            background: #2575fc;
+            color: #fff;
+            border-radius: 8px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.8rem;
+            margin-bottom: 0.3rem;
+        }
+        .avatar-card p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1rem;
+        }
+        .cta {
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(37,117,252,0.12);
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        .cta:hover {
+            background: #6a11cb;
+        }
+        @media (max-width: 900px) {
+            main.dashboard {
+                flex-direction: column;
+                padding: 1.5rem 0.5rem;
+            }
+            .stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .creations-list {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Creator Dashboard</h1>
+    <nav>
+    {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}">Creator Dashboard</a>
+        <a href="{% url 'logout' %}">Logout</a>
+        {% if user.is_staff %}
+            <a href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+        {% endif %}
+    {% endif %}
+    <a href="{% url 'showcase' %}">Avatar Showcase</a>
+    <a href="{% url 'requests' %}">Requests Marketplace</a>
+    <a href="{% url 'community' %}">Community</a>
+    <a href="{% url 'ai_tools' %}">AI Tools</a>
+    {% if not user.is_authenticated %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+    </nav>
+</header>
+<main class="dashboard">
+    <section class="upload-section">
+        <h2>Upload Your AI Avatar</h2>
+        <form class="upload-form" method="post" enctype="multipart/form-data" id="avatarUploadForm" style="box-shadow: 0 4px 16px rgba(37,117,252,0.12); border: 1px solid #e3eaff;">
+            {% csrf_token %}
+            <div class="form-row">
+                <label for="avatarFile"><strong>Choose Avatar File:</strong></label>
+                <input type="file" id="avatarFile" name="file" accept="image/*,audio/*,video/*" required>
+            </div>
+            <div class="form-row">
+                <label for="avatarName"><strong>Avatar Name:</strong></label>
+                <input type="text" id="avatarName" name="name" placeholder="Enter avatar name" required>
+            </div>
+            <div class="form-row">
+                <label for="avatarCategory"><strong>Category:</strong></label>
+                <select id="avatarCategory" name="category" required>
+                    <option value="">Select category</option>
+                    <option value="image">Image</option>
+                    <option value="audio">Audio</option>
+                    <option value="video">Video</option>
+                    <option value="3d">3D Model</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label for="avatarLicense"><strong>License Type:</strong></label>
+                <select id="avatarLicense" name="license_type" required>
+                    <option value="">Select license</option>
+                    <option value="royalty-free">Royalty-Free</option>
+                    <option value="exclusive">Exclusive</option>
+                    <option value="personal-use">Personal Use</option>
+                </select>
+            </div>
+            <div id="avatarPreview" style="margin-bottom:1rem;"></div>
+            <div id="formError" style="color:#d32f2f; font-weight:500; margin-bottom:1rem;"></div>
+            <button type="submit" style="background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%); color: #fff; font-size:1.1rem; border-radius:30px; padding:0.8rem 0; font-weight:700; box-shadow:0 2px 8px rgba(37,117,252,0.12); border:none; cursor:pointer;">Upload</button>
+        </form>
+    </section>
+    <section class="stats-section">
+        <h2>Earnings & Stats</h2>
+        <div class="stats">
+            <div><strong>₹12,500</strong><br>Earnings</div>
+            <div><strong>320</strong><br>Downloads</div>
+            <div><strong>45</strong><br>Usage Logs</div>
+        </div>
+        <button class="cta" style="margin-top:1rem;">Withdraw to UPI/Bank</button>
+    </section>
+    <section class="creations-section">
+        <h2>My Creations</h2>
+        <div class="creations-list">
+            {% for avatar in my_avatars %}
+            <div class="avatar-card">
+                {% if avatar.type == 'image' %}
+                    <img src="{{ avatar.file.url }}" alt="{{ avatar.name }}">
+                {% else %}
+                    <img src="{% static 'assets/corporate.png' %}" alt="Avatar">
+                {% endif %}
+                <span class="badge">{{ avatar.license_type }}</span>
+                <p><strong>{{ avatar.name }}</strong></p>
+                <p>{{ avatar.description }}</p>
+                <p>Type: {{ avatar.type }}</p>
+                <p>Price: ₹{{ avatar.price }}</p>
+            </div>
+            {% empty %}
+            <p>No avatars uploaded yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="avatar-list">
+        {% for avatar in avatars %}
+        <div class="avatar-card">
+            {% if avatar.type == 'image' %}
+                <img src="{{ avatar.file.url }}" alt="{{ avatar.name }}">
+            {% else %}
+                <img src="{% static 'assets/corporate.png' %}" alt="Avatar">
+            {% endif %}
+            <span class="badge">{{ avatar.license_type }}</span>
+            <p><strong>{{ avatar.name }}</strong></p>
+            <p>{{ avatar.description }}</p>
+            <p>Type: {{ avatar.type }}</p>
+            <p>Price: ₹{{ avatar.price }}</p>
+        </div>
+        {% endfor %}
+    </section>
+</main>
+<footer>
+    <p>&copy; 2025 AI Avatar Royalty Portal. All rights reserved.</p>
+</footer>
+<script>
+// Avatar preview before upload
+const avatarForm = document.getElementById('avatarUploadForm');
+const fileInput = document.getElementById('avatarFile');
+const previewDiv = document.getElementById('avatarPreview');
+const errorDiv = document.getElementById('formError');
+
+fileInput.addEventListener('change', function() {
+    previewDiv.innerHTML = '';
+    errorDiv.textContent = '';
+    const file = fileInput.files[0];
+    if (file) {
+        if (file.size > 5 * 1024 * 1024) {
+            errorDiv.textContent = 'File size must be less than 5MB.';
+            fileInput.value = '';
+            return;
+        }
+        if (file.type.startsWith('image/')) {
+            const img = document.createElement('img');
+            img.src = URL.createObjectURL(file);
+            img.style.maxWidth = '120px';
+            img.style.borderRadius = '8px';
+            img.style.marginBottom = '0.5rem';
+            previewDiv.appendChild(img);
+        } else {
+            previewDiv.textContent = 'Selected file: ' + file.name;
+        }
+    }
+});
+
+avatarForm.addEventListener('submit', function(e) {
+    errorDiv.textContent = '';
+    if (!fileInput.value) {
+        errorDiv.textContent = 'Please select a file.';
+        e.preventDefault();
+        return;
+    }
+    if (!document.getElementById('avatarName').value.trim()) {
+        errorDiv.textContent = 'Please enter an avatar name.';
+        e.preventDefault();
+        return;
+    }
+    if (!document.getElementById('avatarCategory').value) {
+        errorDiv.textContent = 'Please select a category.';
+        e.preventDefault();
+        return;
+    }
+    if (!document.getElementById('avatarLicense').value) {
+        errorDiv.textContent = 'Please select a license type.';
+        e.preventDefault();
+        return;
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - AI Avatar Royalty Portal</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <style>
+        .login-toggle { display: flex; justify-content: center; margin-bottom: 1.5rem; }
+        .login-toggle label { margin: 0 1rem; font-weight: 600; cursor: pointer; }
+        .login-form { max-width: 350px; margin: 0 auto; background: #fff; padding: 2rem 2.5rem; border-radius: 12px; box-shadow: 0 2px 12px rgba(37,117,252,0.08); }
+        .login-form input[type="text"], .login-form input[type="password"] { width: 100%; padding: 0.7rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 6px; }
+        .login-form button { width: 100%; }
+        .login-form .error { color: #d32f2f; margin-bottom: 1rem; }
+        .login-form .success { color: #2575fc; margin-bottom: 1rem; }   
+        
+    </style>
+</head>
+<body>
+
+<script>
+function validateLoginForm() {
+    var username = document.getElementById('login_username').value.trim();
+    var password = document.getElementById('login_password').value;
+    if (username.length < 3) {
+        alert('Username must be at least 3 characters long.');
+        return false;
+    }
+    if (password.length < 6) {
+        alert('Password must be at least 6 characters long.');
+        return false;
+    }
+    return true;
+}
+</script>
+
+<header>
+    <h1>Login</h1>
+    <nav>
+    {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}">Creator Dashboard</a>
+        <a href="{% url 'logout' %}">Logout</a>
+        {% if user.is_staff %}
+            <a href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+        {% endif %}
+    {% endif %}
+    <a href="{% url 'showcase' %}">Avatar Showcase</a>
+    <a href="{% url 'requests' %}">Requests Marketplace</a>
+    <a href="{% url 'community' %}">Community</a>
+    <a href="{% url 'ai_tools' %}">AI Tools</a>
+    {% if not user.is_authenticated %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+</nav>
+</header>
+<main>
+    <div class="login-toggle">
+        <label><input type="radio" name="login_type" value="user" checked> User Login</label>
+        <label><input type="radio" name="login_type" value="admin"> Admin Login</label>
+    </div>
+    <form class="login-form" method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <input type="hidden" name="login_type" id="login_type_input" value="user">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+        <button class="cta" type="submit">Login</button>
+    </form>
+    <p style="text-align:center; margin-top:1rem;">Don't have an account? <a href="{% url 'register' %}">Register here</a></p>
+</main>
+<footer>
+    <p>&copy; 2025 AI Avatar Royalty Portal. All rights reserved.</p>
+</footer>
+<script>
+// Toggle login type
+const radios = document.querySelectorAll('input[name="login_type"]');
+const loginTypeInput = document.getElementById('login_type_input');
+radios.forEach(radio => {
+    radio.addEventListener('change', function() {
+        loginTypeInput.value = this.value;
+    });
+});
+</script>
+</body>
+</html>
